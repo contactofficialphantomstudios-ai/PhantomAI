@@ -1,0 +1,99 @@
+{
+  "theme": "DARK",
+  "archetype": "Archetype 5 (Jewel & Luxury)",
+  "vibe": "Mysterious, Futuristic, Premium AI, Cinematic",
+  "domain": "Mobile AI Assistant App (React Native Expo)",
+  "typography": {
+    "fonts": {
+      "headings": "Outfit",
+      "body": "Manrope",
+      "monospace": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl tracking-tighter font-light text-silver-50",
+      "h2": "text-2xl tracking-tight font-medium text-silver-100",
+      "h3": "text-xl tracking-tight font-regular text-silver-200",
+      "body": "text-base leading-relaxed font-regular text-silver-400",
+      "small_label": "text-xs tracking-[0.2em] uppercase font-bold text-silver-500"
+    },
+    "rules": [
+      "Do NOT use Inter, Roboto, or standard sans-serif for headings.",
+      "Headings must use tight letter spacing.",
+      "Labels must be uppercase with wide spacing."
+    ]
+  },
+  "color_palette": {
+    "backgrounds": {
+      "app_base": "#030305",
+      "surface_elevated": "#0A0A0F",
+      "glass_panel": "rgba(255, 255, 255, 0.03)",
+      "paywall_card": "#12121A"
+    },
+    "text": {
+      "primary": "#F8FAFC",
+      "secondary": "#94A3B8",
+      "muted": "#475569"
+    },
+    "accents": {
+      "primary": "#E11D48",
+      "primary_glow": "rgba(225, 29, 72, 0.5)",
+      "admin_badge": "#F59E0B",
+      "border_subtle": "rgba(255, 255, 255, 0.08)",
+      "success": "#10B981"
+    },
+    "rules": [
+      "NO purple or teal (#9D4CDD, #1B93A4).",
+      "Primary accent (Crimson) should only be used for the Voice Recording state, Paywall CTA, and key destructive/recording actions.",
+      "Use 'Tinted Grey' (slate tones) rather than pure hex greys."
+    ]
+  },
+  "surfaces_and_materials": {
+    "glassmorphism": "Used for floating voice navigation and headers. Implement via React Native BlurView (or Tailwind backdrop-blur-2xl) with bg-black/60 and a 1px top border of border-white/10.",
+    "neumorphism": "Avoided. Keep it flat, sharp, and cinematic.",
+    "cards": "Flat background (surface_elevated), 1px subtle border-white/10, no shadows, sharp corners or very subtle rounding (rounded-xl)."
+  },
+  "layout_and_spacing": {
+    "padding_scale": "Use generous spacing. Screen wrappers must use p-6 or p-8.",
+    "bento_grid": "For the Paywall and Screenplay feature highlights, use an asymmetrical grid if on tablet, or overlapping absolute elements on mobile.",
+    "chat_canvas": "Full-height dark canvas. AI messages on the left (glass panel bg), User messages on the right (subtle slate bg).",
+    "voice_controls": "Floating action bar at the bottom center. A massive, central button for 'Tap-to-Speak' to emphasize the voice-first nature."
+  },
+  "motion_and_interactions": {
+    "voice_recording": "When the microphone is active, a slow, pulsing Crimson radial gradient expands behind the mic button. A soundwave animation (or lottie file) replaces text.",
+    "transitions": "Use slow, cinematic fade-ins for screen transitions. No fast, bouncy spring animations.",
+    "hover_states": "For mobile, focus on tap highlights (opacity changes to 0.7) rather than hover."
+  },
+  "image_urls": [
+    {
+      "category": "phantom_ai_avatar",
+      "url": "https://images.pexels.com/photos/12784315/pexels-photo-12784315.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Abstract glowing orb. Use this as the AI's profile picture or central listening state."
+    },
+    {
+      "category": "cinematic_background_texture",
+      "url": "https://images.pexels.com/photos/12564248/pexels-photo-12564248.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Luxury dark metallic texture. Use this as an absolute position background layer with 10% opacity on the Paywall and Auth screens."
+    }
+  ],
+  "features_specifications": {
+    "voice_chat": "Include a dedicated 'Listening' state UI with a glowing orb. The AI responds with a deep human English accent voice (handled via backend TTS).",
+    "file_embed": "Paperclip icon next to the chat input. Once attached, the file appears as a small pill above the input box with a 'Remove' (X) button.",
+    "screenplay_writer": "A dedicated view accessible from a sidebar or header menu. The workspace feels like a dark-mode terminal or distraction-free editor using JetBrains Mono font.",
+    "paywall": "Stripe integration. The screen must feel exclusive. Use the cinematic_background_texture. Present 'Pro' ($9.99/mo) vs 'Free' (capped limits).",
+    "admin_panel": "Owner email (eric.uriel.hendrickson@gmail.com) automatically sees a 'Manage Admins' settings tab. Admins bypass the paywall flag in the auth state."
+  },
+  "testing": {
+    "rules": [
+      "All interactive elements MUST include a data-testid attribute.",
+      "Convention: kebab-case, role-based. e.g., data-testid='voice-record-button', data-testid='paywall-subscribe-button'."
+    ]
+  },
+  "components_path": "/app/frontend/src/components/ui/",
+  "instructions_to_main_agent": [
+    "This is a React Native Expo application. Use NativeWind for Tailwind utility classes.",
+    "Rely entirely on the provided image URLs. NEVER use placeholders.",
+    "Focus on a dark, premium, mysterious aesthetic (Archetype 5) prioritizing Crimson accents over a void black background.",
+    "Implement navigation using Expo Router with a hidden header on the chat screen to maintain immersion.",
+    "Ensure the voice chat UI feels like a 'Command Center' rather than a standard messaging app."
+  ]
+}
